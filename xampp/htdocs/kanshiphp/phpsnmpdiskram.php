@@ -5,12 +5,12 @@ error_reporting(E_ALL & ~E_WARNING);
 ///------- Windows Disk------OIDŒÅ’è--------------------
 ///------------------------------------------------------------
 function windiskload($host,$community,&$data) {
-$snmpsize=snmpget($host,$community,".1.3.6.1.2.1.25.2.3.1.5.1",1000000,1);
+$snmpsize=snmp2_get($host,$community,".1.3.6.1.2.1.25.2.3.1.5.1",1000000,1);
 if(! $snmpsize){
   return 1;
 }
 $ssize=explode(":",$snmpsize);
-$snmpused=snmpget($host,$community,".1.3.6.1.2.1.25.2.3.1.6.1",1000000,1);
+$snmpused=snmp2_get($host,$community,".1.3.6.1.2.1.25.2.3.1.6.1",1000000,1);
 $sused=explode(":",$snmpused);
 if($sused[1] < $ssize[1]){
   $ritsu=intval($sused[1]) / intval($ssize[1]) * 100;
@@ -26,7 +26,7 @@ return 0;
 ///-------------------------------------------------------------
 function winramload($host,$community,&$data) {
   $dsave=array();
-  $snmparray = snmprealwalk($host, $community, ".1.3.6.1.2.1.25.2.3.1.3",1000000,1);
+  $snmparray = snmp2_real_walk($host, $community, ".1.3.6.1.2.1.25.2.3.1.3",1000000,1);
   if(! $snmparray){
     return 1;
   }
@@ -43,12 +43,12 @@ function winramload($host,$community,&$data) {
   } else {
   ///---------linux size------------------------------------------
     $oidsize=".1.3.6.1.2.1.25.2.3.1.5.".$oidram;
-    $snmparray = snmpget($host, $community, $oidsize,1000000,1);
+    $snmparray = snmp2_get($host, $community, $oidsize,1000000,1);
     $dsv=explode(':',$snmparray);
     $dsvs=$dsv[1];
   ///---------linux used------------------------------------------
     $oidused=".1.3.6.1.2.1.25.2.3.1.6.".$oidram;
-    $snmparray = snmpget($host, $community, $oidused,1000000,1);
+    $snmparray = snmp2_get($host, $community, $oidused,1000000,1);
     $dsv=explode(':',$snmparray);
     $dsvu=$dsv[1];
   ///----------linux load -------------------------------------------------------------
@@ -66,7 +66,7 @@ function winramload($host,$community,&$data) {
 ///------------------------------------------------------------
 function unixdiskload($host,$community,&$data) {
   $dsave=array();
-  $snmparray = snmprealwalk($host, $community, ".1.3.6.1.2.1.25.2.3.1.3",1000000,1);
+  $snmparray = snmp2_real_walk($host, $community, ".1.3.6.1.2.1.25.2.3.1.3",1000000,1);
   if(! $snmparray){
     return 1;
   }
@@ -83,12 +83,12 @@ function unixdiskload($host,$community,&$data) {
   } else {
   ///---------linux size------------------------------------------
     $oidsize=".1.3.6.1.2.1.25.2.3.1.5.".$oiddisk;
-    $snmparray = snmpget($host, $community, $oidsize,1000000,1);
+    $snmparray = snmp2_get($host, $community, $oidsize,1000000,1);
     $dsv=explode(':',$snmparray);
     $dsvs=$dsv[1];
   ///---------linux used------------------------------------------
     $oidused=".1.3.6.1.2.1.25.2.3.1.6.".$oiddisk;
-    $snmparray = snmpget($host, $community, $oidused,1000000,1);
+    $snmparray = snmp2_get($host, $community, $oidused,1000000,1);
     $dsv=explode(':',$snmparray);
     $dsvu=$dsv[1];
   ///----------linux load -------------------------------------------------------------
@@ -105,12 +105,12 @@ function unixdiskload($host,$community,&$data) {
 ///------- Unix RAM----OIDŒÅ’è----------------------
 ///------------------------------------------------------------
 function unixramload($host,$community,&$data) {
-  $snmpans = snmpget($host, $community, ".1.3.6.1.2.1.25.2.3.1.5.1",1000000,1);
+  $snmpans = snmp2_get($host, $community, ".1.3.6.1.2.1.25.2.3.1.5.1",1000000,1);
   if(! $snmpans){
     return 1;
   }
   $ramp=explode(":",$snmpans);
-  $snmpans = snmpget($host, $community, ".1.3.6.1.2.1.25.2.3.1.6.1",1000000,1);
+  $snmpans = snmp2_get($host, $community, ".1.3.6.1.2.1.25.2.3.1.6.1",1000000,1);
   $ramu=explode(":",$snmpans);
   if($ramp[1] > $ramu[1] ) {
     $ramr=$ramu[1] / $ramp[1] * 100;

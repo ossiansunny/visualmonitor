@@ -5,7 +5,7 @@ function phpsnmpprocess($host,$ostype,$community,$data) {
   if(substr(PHP_OS,0,6)=='Darwin'){
     $output=array();
     $result=array();
-    $snmpcmd="snmpwalk -v1 -c{$community} {$host} .1.3.6.1.2.1.25.4.2.1.2"; 
+    $snmpcmd="snmpwalk -v2c -c{$community} {$host} .1.3.6.1.2.1.25.4.2.1.2"; 
     exec($snmpcmd,$output,$result);
     if($result==1){
       return "error";

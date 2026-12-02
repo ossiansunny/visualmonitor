@@ -5,7 +5,7 @@ function snmptcpportset($host,$community,$tcpport) {
   if(substr(PHP_OS,0,6)=="Darwin"){
     $output=array();
     $result=array();
-    $snmpcmd="snmpset -v1 -c{$community} {$host} .1.3.6.1.4.1.999999.1.2.0 s {$tcpport}";
+    $snmpcmd="snmpset -v2c -c{$community} {$host} .1.3.6.1.4.1.999999.1.2.0 s {$tcpport}";
     exec($snmpcmd,$output,$result);
     if ($result==1){
       return 1;
@@ -29,7 +29,7 @@ function snmptcpportget($host,$community) {
     $result=array();
     $getvalue='';
     $rtnval='';
-    $snmpcmd="snmpget -v1 -c{$community} {$host} .1.3.6.1.4.1.999999.1.3.0";
+    $snmpcmd="snmpget -v2c -c{$community} {$host} .1.3.6.1.4.1.999999.1.3.0";
     exec($snmpcmd,$output,$result);
     if ($result==1){
       $rtnval="error";
@@ -58,6 +58,7 @@ function snmptcpportget($host,$community) {
     }
   }
 }
-
+//$rtn=snmptcpportset('192.168.1.20','remote','80');
+//var_dump($rtn);
 ?>
 

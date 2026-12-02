@@ -107,7 +107,7 @@ if(!isset($_GET['param'])){
     /// PHP画像とヘッダ画像
     print "<td><img src={$phpImage} width='60' height='80'>&ensp;";
     $targetImage=$headerDir.$rimage;
-    print "<img  src={$targetImage} width='600' height='80'>";
+    print "<img  src={$targetImage} width='500' height='80'>";
     print '</td>';
     /// 時計
     print '<td>&nbsp;';
