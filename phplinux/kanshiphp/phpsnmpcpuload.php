@@ -6,7 +6,7 @@ error_reporting(E_ALL & ~E_WARNING);
 function cpuload($host, $community, &$data) {
   if(strtoupper(substr(PHP_OS,0,3))==='WIN' or substr(PHP_OS,0,6)==="Darwin"){
     $snmparray = array();
-    $snmpcmd = "snmpwalk -v1 -c{$community} {$host} .1.3.6.1.2.1.25.3.3.1.2";
+    $snmpcmd = "snmpwalk -v2c -c{$community} {$host} .1.3.6.1.2.1.25.3.3.1.2";
     $output = array();
     $result = array();
     exec($snmpcmd,$output,$result);

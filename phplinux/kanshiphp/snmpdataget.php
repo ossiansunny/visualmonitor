@@ -292,7 +292,7 @@ function snmpdataget($hostArr){
         }
       }
       $snmparray[5] = $string;
-      if($host=='192.168.1.171'){
+      if($host=='192.168.1.20'){
         writeloge($pgm,$snmparray[5]);
       }  
     }

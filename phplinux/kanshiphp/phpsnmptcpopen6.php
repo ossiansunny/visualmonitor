@@ -50,7 +50,7 @@ function phpsnmptcpopenwin($host,$community,$data) {
     /// MacOSX snmp関数使用できないため、snmpコマンド使用
     $result=array();
     $output=array();
-    $snmpcmd="snmpwalk -v1 -c{$community} {$host} .1.3.6.1.2.1.6.19.1.7.1";
+    $snmpcmd="snmpwalk -v2c -c{$community} {$host} .1.3.6.1.2.1.6.19.1.7.1";
     exec($snmpcmd,$output,$result);
     if($result==1){
       $strings="error";
@@ -68,7 +68,7 @@ function phpsnmptcpopenwin($host,$community,$data) {
     }
     $result=array();
     $output=array();
-    $snmpcmd="snmpwalk -v1 -c{$community} {$host} .1.3.6.1.2.1.6.19.1.7.2";
+    $snmpcmd="snmpwalk -v2c -c{$community} {$host} .1.3.6.1.2.1.6.19.1.7.2";
     exec($snmpcmd,$output,$result);
     if($result==1){
       $strings="error";
@@ -137,7 +137,7 @@ function phpsnmptcpopenwin($host,$community,$data) {
     $strings="";
     $resarray = array();
     $v4array = array();
-    $v4array = snmprealwalk($host, $community, ".1.3.6.1.2.1.6.19.1.7.1",1000000,1);
+    $v4array = snmp2_real_walk($host, $community, ".1.3.6.1.2.1.6.19.1.7.1",1000000,1);
     if(!$v4array){
       $strings="error";
       return $strings;
@@ -158,7 +158,7 @@ function phpsnmptcpopenwin($host,$community,$data) {
     
     /// snmp ipv6????
     $v6array = array();
-    $v6array = snmprealwalk($host, $community, ".1.3.6.1.2.1.6.19.1.7.2",1000000,1);
+    $v6array = snmp2_real_walk($host, $community, ".1.3.6.1.2.1.6.19.1.7.2",1000000,1);
     if(!$v6array){
       $strings='error';
       return $strings;
@@ -234,7 +234,7 @@ function phpsnmptcpopen($host,$community,$data) {
     /// MacOSX snmp関数使用できないため、snmpコマンド使用
     $result=array();
     $output=array();
-    $snmpcmd="snmpwalk -v1 -c{$community} {$host} .1.3.6.1.2.1.6.20.1.4.1";
+    $snmpcmd="snmpwalk -v2c -c{$community} {$host} .1.3.6.1.2.1.6.20.1.4.1";
     exec($snmpcmd,$output,$result);
     if($result==1){
       $strings="error";
@@ -252,7 +252,7 @@ function phpsnmptcpopen($host,$community,$data) {
     }
     $result=array();
     $output=array();
-    $snmpcmd="snmpwalk -v1 -c{$community} {$host} .1.3.6.1.2.1.6.20.1.4.2";
+    $snmpcmd="snmpwalk -v2c -c{$community} {$host} .1.3.6.1.2.1.6.20.1.4.2";
     exec($snmpcmd,$output,$result);
     if($result==1){
       $strings="error";
@@ -324,7 +324,7 @@ function phpsnmptcpopen($host,$community,$data) {
     $strings='';
     ///-----------------IPv4-----------------------
     $v4array = array();
-    $v4array = snmprealwalk($host, $community, ".1.3.6.1.2.1.6.20.1.4.1",1000000,1);
+    $v4array = snmp2_real_walk($host, $community, ".1.3.6.1.2.1.6.20.1.4.1",1000000,1);
     if(!$v4array){
       $strings='error';
       return $strings;
@@ -346,7 +346,7 @@ function phpsnmptcpopen($host,$community,$data) {
     }
     ///-----------------IPv6-----------------------
     $v6array = array();
-    $v6array = snmprealwalk($host, $community, ".1.3.6.1.2.1.6.20.1.4.2",1000000,1);
+    $v6array = snmp2_real_walk($host, $community, ".1.3.6.1.2.1.6.20.1.4.2",1000000,1);
     if(!$v6array){
       $strings='error'; 
       return $strings;
@@ -440,7 +440,7 @@ function phpsnmptcpopenmac($host,$community,$data) {
     /// MacOSX snmp関数使用できないため、snmpコマンド使用
     $result=array();
     $output=array();
-    $snmpcmd="snmpwalk -v1 -c{$community} {$host} .1.3.6.1.2.1.6.13.1.1";
+    $snmpcmd="snmpwalk -v2c -c{$community} {$host} .1.3.6.1.2.1.6.13.1.1";
     exec($snmpcmd,$output,$result);
     if($result==1){
       $strings="error";
@@ -513,7 +513,7 @@ function phpsnmptcpopenmac($host,$community,$data) {
     $strings='';
     ///-----------------IPv4-----------------------
     $v4array = array();
-    $v4array = snmprealwalk($host, $community, ".1.3.6.1.2.1.6.13.1.1",1000000,1);
+    $v4array = snmp2_real_walk($host, $community, ".1.3.6.1.2.1.6.13.1.1",1000000,1);
     if(!$v4array){
       $strings='error';
       return $strings;

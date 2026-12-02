@@ -246,10 +246,11 @@ Function snmpCheck($hostArr,$statArr)
   $snmpOldValue[3]=$statDisk;
   $snmpOldValue[4]=$statProc;
   $snmpOldValue[5]=$statPort;
-  
+  ////////////////////////////////////////// 
   ///
-  $snmpNewValue=snmpdataget($hostArr);
+  $snmpNewValue=snmpdataget($hostArr);   ///
   ///
+  //////////////////////////////////////////
   $snmpResult='0'; /// 正常
   $mailSw=0;
   ///
@@ -310,7 +311,7 @@ Function snmpCheck($hostArr,$statArr)
   if($mailSw==1){
     //mailsend($hostArr,$user,'1','Snmp','応答なし','','');
   } 
-   
+  /// 
   /// process,port check
   ///			
   for($cc=4;$cc<6;$cc++){
@@ -458,7 +459,7 @@ if(!isset($_GET['param'])){ /// ユーザ取得依頼
     writelogd($pgm,$msg);
   }else{  
     foreach($layoutRows as $layoutRow){
-    var_dump($layoutRow);    
+    //var_dump($layoutRow);    
       if(empty($layoutRow) or $layoutRow=='NoAssign'){
         continue;
       }else{
